@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html class="light" lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>أسترا للسياحة - مغامرتك تبدأ هنا</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <style>
+      /* إعدادات خط أيقونات جوجل */
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+
+      /* أنيميشن خفيف لظهور الصفحة عند التبديل */
+      .page-content {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ستايل للقائمة الجانبية (للجوال) - لإظهارها وإخفائها */
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease-out;
+      }
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+
+      /* تأثير التمرير على البطاقات */
+      .tour-card,
+      .car-card {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+      }
+      .tour-card:hover,
+      .car-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      .dark .tour-card:hover,
+      .dark .car-card:hover {
+        box-shadow: 0 10px 15px -3px rgba(255, 255, 255, 0.05),
+          0 4px 6px -2px rgba(255, 255, 255, 0.05);
+      }
+    </style>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13a4ec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101c22",
+            },
+            // استخدام خط القاهرة لدعم أفضل للغة العربية
+            fontFamily: {
+              display: ["Cairo", "Plus Jakarta Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-[#111618] dark:text-white/90"
+  >
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden"
+    >
+      <div class="layout-container flex h-full grow flex-col">
+        <header
+          class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-white/10 px-4 sm:px-6 lg:px-10 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm"
+        >
+          <div class="flex items-center gap-4 text-[#111618] dark:text-white">
+            <div class="size-6 text-primary">
+              <svg
+                fill="none"
+                viewBox="0 0 48 48"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+            <h2
+              class="text-[#111618] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]"
+            >
+              أسترا للسياحة
+            </h2>
+          </div>
+          <div class="hidden md:flex flex-1 justify-end items-center gap-8">
+            <nav class="flex items-center gap-9">
+              <a
+                class="nav-link text-primary dark:text-primary text-sm font-bold leading-normal transition-colors"
+                href="#"
+                data-page="home"
+                >الرئيسية</a
+              >
+              <a
+                class="nav-link text-[#111618] dark:text-white/90 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary transition-colors"
+                href="#"
+                data-page="tours"
+                >الجولات</a
+              >
+              <a
+                class="nav-link text-[#111618] dark:text-white/90 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary transition-colors"
+                href="#"
+                data-page="cars"
+                >تأجير السيارات</a
+              >
+              <a
+                class="nav-link text-[#111618] dark:text-white/90 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary transition-colors"
+                href="#"
+                data-page="contact"
+                >اتصل بنا</a
+              >
+            </nav>
+            <button
+              class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors"
+            >
+              <span class="truncate">احجز الآن</span>
+            </button>
+            <button
+              id="dark-mode-toggle"
+              class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+              aria-label="Toggle Dark Mode"
+            >
+              <span class="material-symbols-outlined light-icon"
+                >dark_mode</span
+              >
+              <span
+                class="material-symbols-outlined dark-icon"
+                style="display: none"
+                >light_mode</span
+              >
+            </button>
+          </div>
+          <button
+            id="mobile-menu-button"
+            class="md:hidden flex items-center justify-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10"
+          >
+            <span
+              class="material-symbols-outlined text-[#111618] dark:text-white"
+              >menu</span
+            >
+          </button>
+        </header>
+
+        <div
+          id="mobile-menu"
+          class="mobile-menu fixed top-0 left-0 w-full h-full bg-background-light dark:bg-background-dark z-40 p-6 md:hidden"
+        >
+          <div class="flex justify-between items-center mb-8">
+            <h2 class="text-lg font-bold">القائمة</h2>
+            <button
+              id="close-menu-button"
+              class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-4">
+            <a
+              class="mobile-nav-link text-[#111618] dark:text-white/90 text-xl font-bold hover:text-primary transition-colors py-2"
+              href="#"
+              data-page="home"
+              >الرئيسية</a
+            >
+            <a
+              class="mobile-nav-link text-[#111618] dark:text-white/90 text-xl font-bold hover:text-primary transition-colors py-2"
+              href="#"
+              data-page="tours"
+              >الجولات</a
+            >
+            <a
+              class="mobile-nav-link text-[#111618] dark:text-white/90 text-xl font-bold hover:text-primary transition-colors py-2"
+              href="#"
+              data-page="cars"
+              >تأجير السيارات</a
+            >
+            <a
+              class="mobile-nav-link text-[#111618] dark:text-white/90 text-xl font-bold hover:text-primary transition-colors py-2"
+              href="#"
+              data-page="contact"
+              >اتصل بنا</a
+            >
+          </nav>
+        </div>
+
+        <main
+          id="content-container"
+          class="w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex-1"
+        >
+          <div id="page-home" class="page-content" style="display: block">
+            <div class="flex flex-col gap-12 lg:gap-16">
+              <div class="w-full @container">
+                <div class="@[480px]:p-0">
+                  <div
+                    class="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 rounded-xl items-center justify-center p-4 text-center hero-banner"
+                    data-alt="A beautiful, vibrant sunset over a mountain range, representing adventure and travel"
+                    style="
+                      background-image: linear-gradient(
+                          rgba(0, 0, 0, 0.2) 0%,
+                          rgba(0, 0, 0, 0.5) 100%
+                        ),
+                        url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlZ83Z9EbCEDLveLUW7AJPfrV3ljO4lAPGVXju05cSA1wBu6PEp5-hYz007dmCv7EZWK3ozu1F9v-2uTB_oJxbyCxm9rdSDt9DKT0xUYfcLXcgfR9iWXjqAJx-NPrGRKBCIYMwCfycYewrclpb4g0Vn5oWSuZsft8d6NpzYkvVtH9d-fOUYEsH8sm6F0Gh7oMZj4tthWz72tqKy63BOWt1LgcyVglU0908EhcLW11A9TV-kXRJFV2AUrFdflctSnkNm0Z5R0kU9P0t');
+                    "
+                  >
+                    <div class="flex flex-col gap-3">
+                      <p
+                        class="text-white text-base font-medium leading-normal @[480px]:text-lg animate-fade-in-up"
+                      >
+                        اكتشف العالم مع أسترا
+                      </p>
+                      <h1
+                        class="text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-6xl max-w-4xl animate-fade-in-up delay-100"
+                      >
+                        مغامرتك التي لا تُنسى تبدأ هنا
+                      </h1>
+                    </div>
+                    <div class="flex gap-4 animate-fade-in-up delay-200">
+                      <button
+                        class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors"
+                        data-action="view-tours"
+                      >
+                        <span class="truncate">استعراض الجولات</span>
+                      </button>
+                      <button
+                        class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-white/20 text-white border border-white/30 text-base font-bold leading-normal tracking-[0.015em] hover:bg-white/30 transition-colors"
+                        data-action="view-contact"
+                      >
+                        <span class="truncate">اتصل بنا</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div
+                  class="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg transform hover:scale-[1.02] transition-transform duration-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-3"
+                    >flight_takeoff</span
+                  >
+                  <h3
+                    class="text-lg font-bold text-gray-900 dark:text-white mb-2"
+                  >
+                    رحلات مصممة خصيصاً
+                  </h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">
+                    نصمم لك مسارات فريدة تناسب اهتماماتك وميزانيتك.
+                  </p>
+                </div>
+                <div
+                  class="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg transform hover:scale-[1.02] transition-transform duration-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-3"
+                    >verified_user</span
+                  >
+                  <h3
+                    class="text-lg font-bold text-gray-900 dark:text-white mb-2"
+                  >
+                    ضمان أفضل سعر
+                  </h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">
+                    نحن ملتزمون بتقديم أجود الخدمات بأكثر الأسعار تنافسية.
+                  </p>
+                </div>
+                <div
+                  class="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg transform hover:scale-[1.02] transition-transform duration-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-3"
+                    >support_agent</span
+                  >
+                  <h3
+                    class="text-lg font-bold text-gray-900 dark:text-white mb-2"
+                  >
+                    دعم 24/7
+                  </h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">
+                    فريقنا جاهز لمساعدتك في أي وقت وأي مكان.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-8">
+                <h2
+                  class="text-3xl md:text-4xl font-black text-center text-gray-900 dark:text-white"
+                >
+                  جولاتنا المميزة
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div
+                    class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg tour-card"
+                  >
+                    <img
+                      alt="View of a serene, blue lagoon with clear water"
+                      class="w-full h-56 object-cover"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdtVQo6K07pTA4VRx1Tm9VHaGiisRqOWY50VJzGoiS2t_O3fs5jFvthqIKwORi6w2jlMwIRtZXEDcUChcYHtR3mZfXRURR9wDNWTe0hDcwZXUOa3EJKgsgyAc4Xaa0T5lTg0HFB1U0TcUbg8MDp-PoXc9Uyvg_E4sUnB4aJ7tVv3_9yKrzYNJIbk1ieYOYnJ3fwOYJPnH569Mu-cZ26msnw6jRZVfqH-gtJKQDXVg4yzlxbyQRNfxpVqJ-THuqGHBOAbo-RQz_z3fp"
+                    />
+                    <div class="p-4">
+                      <h3
+                        class="text-xl font-bold text-gray-900 dark:text-white"
+                      >
+                        مغامرة شاطئية استوائية
+                      </h3>
+                      <p class="text-gray-600 dark:text-gray-400 mt-1">
+                        7 أيام / 6 ليالٍ من الاسترخاء والغطس.
+                      </p>
+                      <div class="flex justify-between items-center mt-4">
+                        <span class="text-lg font-bold text-primary"
+                          >$1200</span
+                        >
+                        <button
+                          class="text-sm font-semibold text-primary hover:underline"
+                          data-action="view-tour-detail"
+                        >
+                          عرض التفاصيل
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg tour-card"
+                  >
+                    <img
+                      alt="A hiker standing on a mountain peak at sunrise"
+                      class="w-full h-56 object-cover"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzWzEoUnC4_sGt2fb-FhzqwQUmn-8rLWqigWB6sUSm6RXy0GA4lkHknlgcwp-TkK_pUdmhuY-VqcKxXe6jVV23Zub_qz2qzWaVBKHMzD-hEWiI2gO-KX9YvoHLf-GOS8XuL-e-Dep56XJMDyi2A2MRMAa8ufpdnbsorSoVQ4k9TNQe-7-P1XHHUvc-0nXINwYK-kAiRwHql9RJJKXvnWdwKweau1r7d_c6UbU2roDDIDaykh88CaL8Pjd1ENDaKtvYedVF26pJ0han"
+                    />
+                    <div class="p-4">
+                      <h3
+                        class="text-xl font-bold text-gray-900 dark:text-white"
+                      >
+                        تسلق جبال الألب
+                      </h3>
+                      <p class="text-gray-600 dark:text-gray-400 mt-1">
+                        10 أيام من التحدي في القمم الثلجية.
+                      </p>
+                      <div class="flex justify-between items-center mt-4">
+                        <span class="text-lg font-bold text-primary"
+                          >$1800</span
+                        >
+                        <button
+                          class="text-sm font-semibold text-primary hover:underline"
+                          data-action="view-tour-detail"
+                        >
+                          عرض التفاصيل
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg tour-card"
+                  >
+                    <img
+                      alt="A view of the historic Colosseum in Rome"
+                      class="w-full h-56 object-cover"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBMxxDWZBkjySCTFXHqQlRMWZ8iuSFNlCxsqKV4R1eIeEiYgg0cluN09cAT4XCRQHfy8_WEncNza2Xp2u19TuxGt__Juc-0ilhyONiIafDe6oEUo8jZGK-MCPFpG9a7d7h9dSyGHfD2LYlaA2G9P4nl-jlF5Seurdjw2tYFqSxdwc2EA9BvYcPocdY3xhLoNT2PESYI3q9h56Zh_IF_ozMogyOU3e_xpapoqwIyQ3v0dZGlap867DRHiI4N7PBH6hGE0u428Pn2HfU"
+                    />
+                    <div class="p-4">
+                      <h3
+                        class="text-xl font-bold text-gray-900 dark:text-white"
+                      >
+                        جولة المدن الأوروبية الكبرى
+                      </h3>
+                      <p class="text-gray-600 dark:text-gray-400 mt-1">
+                        14 يوماً من التاريخ والثقافة والفن.
+                      </p>
+                      <div class="flex justify-between items-center mt-4">
+                        <span class="text-lg font-bold text-primary"
+                          >$2500</span
+                        >
+                        <button
+                          class="text-sm font-semibold text-primary hover:underline"
+                          data-action="view-tour-detail"
+                        >
+                          عرض التفاصيل
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-tours" class="page-content" style="display: none">
+            <div class="w-full @container">
+              <div class="@[480px]:p-0">
+                <div
+                  class="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 rounded-xl items-center justify-center p-4 text-center hero-banner"
+                  data-alt="غروب شمس فوق سلسلة جبلية تمثل المغامرة والسفر"
+                  style="
+                    background-image: linear-gradient(
+                        rgba(0, 0, 0, 0.2) 0%,
+                        rgba(0, 0, 0, 0.5) 100%
+                      ),
+                      url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwlVMbxr2WaFCIeqxHrnOUN8krdbzZIXHItK-FWnJVbqDu0GUS-ssOx1yuBdMD5pQIwrmqtXN8ANlpD9KJIuTL4OH8cr47DqgypgHkR-dpMRLLshVfNFdHeD8a-WY8Q8Y7dHNnzx_tVfgd4ysGHmqQGBScdFxw6026SJjb22OhifDVLaQkFGk2hgJI_qYNIGzIj-WusNDG5lORl1pCJPncBOe5QmP0mJIz2YSa43NWb7QpYhrMbzx-W6AL9N1f6Xv99jIwqmcilssP');
+                  "
+                >
+                  <div class="flex flex-col gap-2">
+                    <h1
+                      class="text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-5xl animate-fade-in-up"
+                    >
+                      خدماتنا
+                    </h1>
+                    <p
+                      class="text-white text-base font-normal leading-normal @[480px]:text-lg max-w-xl animate-fade-in-up delay-100"
+                    >
+                      رحلات لا تُنسى، مصممة بخبرة. اكتشف مجموعتنا من الجولات
+                      والخدمات المصممة لابتكار مغامرتك المثالية.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <section class="py-12 sm:py-16">
+              <h2
+                class="text-3xl md:text-4xl font-black text-center text-gray-900 dark:text-white mb-10"
+              >
+                استكشف أنواع الجولات
+              </h2>
+              <div
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+              >
+                <div
+                  class="flex flex-col gap-3 pb-3 bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm tour-card"
+                >
+                  <div
+                    class="w-full bg-center bg-no-repeat aspect-video bg-cover"
+                    data-alt="شارع مدينة أوروبية تاريخي"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJU3D9yF2xUtUCxudtc5QvlrAgcWymRwu-wvUpanIN9Kt6h8Q1cGYImrPJuJSaUfs7VLoFKItRdIPy2wAt-GpI7BsJiH0pYhM5IZ1Abmut8Bow1jNWOJYm3_JTT03I56lpzlmw-AVD4wWJuvMWZA6ZpPJYmC1dDUfYxjjm1A0DY5oMN9bgKOCRkNLs7YnCX5wbGC5AysJUNn2JdRqvxOkv-IoTA-ZOn5BNV2fds1XzptZvCj5zzCJFhKy-zTSAcGSsIBhZQJoPnztT');
+                    "
+                  ></div>
+                  <div class="p-4 flex flex-col flex-grow">
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">
+                      جولات المدينة المصحوبة بمرشد
+                    </h3>
+                    <p
+                      class="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-4 flex-grow"
+                    >
+                      استكشف التاريخ الغني والثقافة النابضة بالحياة للمدن
+                      الشهيرة مع خبرائنا المحليين.
+                    </p>
+                    <button
+                      class="mt-auto w-full flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 text-primary text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 transition-colors"
+                      data-action="view-tour-detail"
+                    >
+                      <span class="truncate">عرض التفاصيل</span>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-col gap-3 pb-3 bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm tour-card"
+                >
+                  <div
+                    class="w-full bg-center bg-no-repeat aspect-video bg-cover"
+                    data-alt="متنزه ينظر إلى وادي جبلي شاسع"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEOVVQMyLSlYjnuGdtxBhWkLMCe-cn26QK7MLRS8pK5Voa4AEZbFazin5UvUnrLXo5k1XRhOAHehSvkx_lDNDimWY0NWniZBthwh-mNKjPlmMOQNNq1tKNioqJxvQPj9A9bS4r9bv_mq-RPFYZHfhlX3s5jFD1CoxRhGSmshs3eo7hKd76PO77i3nwdtsUh3F4BwEYbH80Na4EyY4rkRLY9cAwWkhokAQXaOP3OeQOTc0x5l6LEIu6gOJ-NYXkwIso9uOEix6NSrfJ');
+                    "
+                  ></div>
+                  <div class="p-4 flex flex-col flex-grow">
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">
+                      رحلات المغامرات الجبلية
+                    </h3>
+                    <p
+                      class="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-4 flex-grow"
+                    >
+                      انطلق في رحلة مثيرة عبر المناظر الطبيعية الخلابة، من قمم
+                      الجبال إلى مسارات الغابات.
+                    </p>
+                    <button
+                      class="mt-auto w-full flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 text-primary text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 transition-colors"
+                      data-action="view-tour-detail"
+                    >
+                      <span class="truncate">عرض التفاصيل</span>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-col gap-3 pb-3 bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm tour-card"
+                >
+                  <div
+                    class="w-full bg-center bg-no-repeat aspect-video bg-cover"
+                    data-alt="عرض ملون لأطعمة محلية طازجة في سوق"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBVH5Y3704c88ZgXNbCWsE0XR3LoCU1cOKSjUUR4FWltPtfLgHrLqvtUv_Kf8SMfQFcvUawOh9P2btVsShQoEhSyNmPOHH7RGuqqKI3F_ytURUJmcVosS9bmuqpaCydFA0S7Th-jH8EoxH-Cu9rlfB0Mc_uS0roW7BuJNZ7EMna371G-ljeAgsM82EhUOOwjQPb28x0lIxZS-FAhh9eqzkgD_N3NzpSv8i2IjwVGIUT8gHethhzykaqY1Es_8pUFYbOi-9BK6PtI8lv');
+                    "
+                  ></div>
+                  <div class="p-4 flex flex-col flex-grow">
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">
+                      تجارب الطهي والثقافة
+                    </h3>
+                    <p
+                      class="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-4 flex-grow"
+                    >
+                      تذوق النكهات الأصيلة للمنطقة من خلال جولات الطعام المنسقة
+                      ودروس الطبخ العملية.
+                    </p>
+                    <button
+                      class="mt-auto w-full flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 text-primary text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 transition-colors"
+                      data-action="view-tour-detail"
+                    >
+                      <span class="truncate">عرض التفاصيل</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="py-12 sm:py-16">
+              <div class="max-w-3xl mx-auto">
+                <h2
+                  class="text-2xl sm:text-3xl font-bold text-center text-gray-900 dark:text-white mb-8"
+                >
+                  الأسئلة الأكثر شيوعاً
+                </h2>
+                <div class="space-y-4">
+                  <details
+                    class="group p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg"
+                    open=""
+                  >
+                    <summary
+                      class="flex cursor-pointer items-center justify-between"
+                    >
+                      <h3
+                        class="text-md font-semibold text-gray-800 dark:text-gray-200"
+                      >
+                        كيف يمكنني حجز جولة؟
+                      </h3>
+                      <span
+                        class="material-symbols-outlined text-gray-600 dark:text-gray-400 group-open:rotate-180 transition-transform duration-300"
+                        >expand_more</span
+                      >
+                    </summary>
+                    <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
+                      يمكنك حجز جولة مباشرة من خلال موقعنا بالنقر على زر "احجز
+                      الآن" في صفحة أي جولة. بالنسبة للرحلات المخصصة، يرجى
+                      استخدام نموذج "صمم رحلتك الخاصة" وسيتواصل معك أحد خبراء
+                      السفر لدينا.
+                    </p>
+                  </details>
+                  <details
+                    class="group p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg"
+                  >
+                    <summary
+                      class="flex cursor-pointer items-center justify-between"
+                    >
+                      <h3
+                        class="text-md font-semibold text-gray-800 dark:text-gray-200"
+                      >
+                        ما هي سياسة الإلغاء لديكم؟
+                      </h3>
+                      <span
+                        class="material-symbols-outlined text-gray-600 dark:text-gray-400 group-open:rotate-180 transition-transform duration-300"
+                        >expand_more</span
+                      >
+                    </summary>
+                    <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
+                      نقدم سياسة إلغاء مرنة. يمكنك الحصول على استرداد كامل إذا
+                      ألغيت قبل 14 يومًا على الأقل من تاريخ الجولة. للإلغاء في
+                      غضون 14 يومًا، قد يتوفر استرداد جزئي أو رصيد. يرجى مراجعة
+                      الشروط المحددة لجولتك المحجوزة.
+                    </p>
+                  </details>
+                  <details
+                    class="group p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg"
+                  >
+                    <summary
+                      class="flex cursor-pointer items-center justify-between"
+                    >
+                      <h3
+                        class="text-md font-semibold text-gray-800 dark:text-gray-200"
+                      >
+                        هل تقدمون تأمين سفر؟
+                      </h3>
+                      <span
+                        class="material-symbols-outlined text-gray-600 dark:text-gray-400 group-open:rotate-180 transition-transform duration-300"
+                        >expand_more</span
+                      >
+                    </summary>
+                    <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
+                      نعم، نحن نقدم خيارات تأمين سفر شاملة بالتعاون مع شركاء
+                      موثوقين لتغطية حالات الإلغاء، والتأخير، والمشكلات الطبية.
+                      يمكنك إضافة التأمين أثناء عملية الحجز أو الاستفسار عنه
+                      لاحقاً.
+                    </p>
+                  </details>
+                </div>
+              </div>
+            </section>
+
+            <section
+              class="w-full @container bg-primary/10 dark:bg-primary/20 rounded-xl mt-12"
+            >
+              <div
+                class="flex flex-col justify-center items-center gap-6 px-4 py-10 @[480px]:gap-8 @[480px]:px-10 @[480px]:py-20 text-center"
+              >
+                <div class="flex flex-col gap-3">
+                  <h2
+                    class="text-gray-900 dark:text-white text-3xl font-bold leading-tight tracking-[-0.033em] @[480px]:text-4xl max-w-2xl"
+                  >
+                    صمم وجهتك المثالية
+                  </h2>
+                  <p
+                    class="text-gray-700 dark:text-gray-300 text-base font-normal leading-normal max-w-2xl mx-auto"
+                  >
+                    ألم تجد ما تبحث عنه؟ دعنا ننشئ مسار رحلة مخصصًا يناسب
+                    اهتماماتك وميزانيتك. رحلة أحلامك تبعد مجرد محادثة.
+                  </p>
+                </div>
+                <div class="flex justify-center">
+                  <button
+                    class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity"
+                    data-action="view-contact"
+                  >
+                    <span class="truncate">ابنِ رحلتك المخصصة</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div id="page-cars" class="page-content" style="display: none">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-6 md:p-8 mb-12"
+            >
+              <div class="flex flex-wrap justify-between gap-6 mb-6">
+                <div class="flex min-w-72 flex-col gap-3">
+                  <p
+                    class="text-gray-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]"
+                  >
+                    استكشف منطقتنا بطريقتك
+                  </p>
+                  <p
+                    class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal"
+                  >
+                    اعثر على المركبة المثالية لمغامرتك من خلال بوابة الحجز سهلة
+                    الاستخدام.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-end gap-4"
+              >
+                <label class="flex flex-col w-full">
+                  <p
+                    class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal pb-2"
+                  >
+                    موقع الاستلام والتسليم
+                  </p>
+                  <div class="relative">
+                    <span
+                      class="material-symbols-outlined pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400"
+                      >location_on</span
+                    >
+                    <input
+                      class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 h-12 placeholder:text-gray-400 dark:placeholder:text-gray-500 pr-10 pl-3 text-base font-normal text-right"
+                      placeholder="أدخل المدينة أو المطار"
+                      value=""
+                    />
+                  </div>
+                </label>
+                <label class="flex flex-col w-full">
+                  <p
+                    class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal pb-2"
+                  >
+                    تاريخ الاستلام
+                  </p>
+                  <div class="relative">
+                    <span
+                      class="material-symbols-outlined pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400"
+                      >calendar_today</span
+                    >
+                    <input
+                      class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 h-12 placeholder:text-gray-400 dark:placeholder:text-gray-500 pr-10 pl-3 text-base font-normal text-right"
+                      type="date"
+                    />
+                  </div>
+                </label>
+                <label class="flex flex-col w-full">
+                  <p
+                    class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal pb-2"
+                  >
+                    تاريخ التسليم
+                  </p>
+                  <div class="relative">
+                    <span
+                      class="material-symbols-outlined pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400"
+                      >event</span
+                    >
+                    <input
+                      class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 h-12 placeholder:text-gray-400 dark:placeholder:text-gray-500 pr-10 pl-3 text-base font-normal text-right"
+                      type="date"
+                    />
+                  </div>
+                </label>
+                <button
+                  class="flex w-full min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors"
+                >
+                  <span class="truncate">ابحث عن سيارات</span>
+                  <span
+                    class="material-symbols-outlined text-white"
+                    style="font-size: 20px"
+                    >search</span
+                  >
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+              <aside class="w-full lg:w-1/4">
+                <div
+                  class="sticky top-24 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700"
+                >
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">
+                      التصفيات
+                    </h3>
+                    <button
+                      class="text-sm font-medium text-primary hover:underline transition-colors"
+                    >
+                      إعادة تعيين
+                    </button>
+                  </div>
+                  <div class="space-y-6">
+                    <div>
+                      <h4
+                        class="font-semibold text-gray-800 dark:text-gray-200 mb-3"
+                      >
+                        نوع السيارة
+                      </h4>
+                      <div class="space-y-2 text-right">
+                        <label
+                          class="flex items-center justify-end text-gray-600 dark:text-gray-300"
+                        >
+                          <span class="ml-2">سيدان</span>
+                          <input
+                            checked=""
+                            class="form-checkbox h-4 w-4 rounded text-primary focus:ring-primary/50 border-gray-300 dark:border-gray-600 dark:bg-gray-700"
+                            type="checkbox"
+                          />
+                        </label>
+                        <label
+                          class="flex items-center justify-end text-gray-600 dark:text-gray-300"
+                        >
+                          <span class="ml-2">سيارة دفع رباعي (SUV)</span>
+                          <input
+                            class="form-checkbox h-4 w-4 rounded text-primary focus:ring-primary/50 border-gray-300 dark:border-gray-600 dark:bg-gray-700"
+                            type="checkbox"
+                          />
+                        </label>
+                        <label
+                          class="flex items-center justify-end text-gray-600 dark:text-gray-300"
+                        >
+                          <span class="ml-2">فان (Van)</span>
+                          <input
+                            class="form-checkbox h-4 w-4 rounded text-primary focus:ring-primary/50 border-gray-300 dark:border-gray-600 dark:bg-gray-700"
+                            type="checkbox"
+                          />
+                        </label>
+                        <label
+                          class="flex items-center justify-end text-gray-600 dark:text-gray-300"
+                        >
+                          <span class="ml-2">فارهة (Luxury)</span>
+                          <input
+                            class="form-checkbox h-4 w-4 rounded text-primary focus:ring-primary/50 border-gray-300 dark:border-gray-600 dark:bg-gray-700"
+                            type="checkbox"
+                          />
+                        </label>
+                      </div>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-gray-800 dark:text-gray-200 mb-3"
+                      >
+                        نطاق السعر (يومي)
+                      </h4>
+                      <input
+                        class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
+                        id="price-range"
+                        max="200"
+                        min="20"
+                        type="range"
+                        value="150"
+                      />
+                      <div
+                        class="flex justify-between text-sm text-gray-500 dark:text-gray-400 mt-1"
+                      >
+                        <span>$20</span>
+                        <span id="price-value">$150+</span>
+                      </div>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-gray-800 dark:text-gray-200 mb-3"
+                      >
+                        الميزات
+                      </h4>
+                      <div class="space-y-2 text-right">
+                        <label
+                          class="flex items-center justify-end text-gray-600 dark:text-gray-300"
+                        >
+                          <span class="ml-2">أوتوماتيك</span>
+                          <input
+                            class="form-checkbox h-4 w-4 rounded text-primary focus:ring-primary/50 border-gray-300 dark:border-gray-600 dark:bg-gray-700"
+                            type="checkbox"
+                          />
+                        </label>
+                        <label
+                          class="flex items-center justify-end text-gray-600 dark:text-gray-300"
+                        >
+                          <span class="ml-2">تكييف هواء</span>
+                          <input
+                            checked=""
+                            class="form-checkbox h-4 w-4 rounded text-primary focus:ring-primary/50 border-gray-300 dark:border-gray-600 dark:bg-gray-700"
+                            type="checkbox"
+                          />
+                        </label>
+                        <label
+                          class="flex items-center justify-end text-gray-600 dark:text-gray-300"
+                        >
+                          <span class="ml-2">عدد الركاب 5+</span>
+                          <input
+                            class="form-checkbox h-4 w-4 rounded text-primary focus:ring-primary/50 border-gray-300 dark:border-gray-600 dark:bg-gray-700"
+                            type="checkbox"
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              <div class="w-full lg:w-3/4">
+                <h2
+                  class="text-2xl font-bold text-gray-900 dark:text-white mb-6"
+                >
+                  النتائج (12 سيارة)
+                </h2>
+                <div class="space-y-6">
+                  <div
+                    class="flex flex-col md:flex-row bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 car-card"
+                  >
+                    <div
+                      class="w-full md:w-1/3 h-48 md:h-auto bg-cover bg-center"
+                      style="
+                        background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKUnffYki6JBg9FcLJUxo6QOdAk5Qz2xAl4u6Gs6bEFX4W8bmpM32Q5x9hQOWp1Olk_y1IH4z875djejwl0zO96RtqLrBtho6BdWX4vFlMaaUTRMc87SvLCsdYN_fRAWm80hni9db0NSYXgmXiCUIopbMZg_-U4eKn7S0KWMjsoHQoJ0ZYpqQ-LtsQY2AaKDKjM4t8tc5XtwrGWypcJhLiifewSAheNkDWqbviaFecWItnNzoPsMVQD6SBK7mRIZqDrIqP0oIzwv0i');
+                      "
+                    ></div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                      <div>
+                        <h3
+                          class="text-xl font-bold text-gray-900 dark:text-white"
+                        >
+                          تويوتا كورولا (أوتوماتيك)
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 mt-1">
+                          سيارة سيدان موثوقة واقتصادية، مثالية للمدينة.
+                        </p>
+                        <div
+                          class="flex items-center gap-4 mt-3 text-sm text-gray-500 dark:text-gray-400"
+                        >
+                          <span class="flex items-center"
+                            ><span class="material-symbols-outlined text-base"
+                              >person</span
+                            >
+                            5</span
+                          >
+                          <span class="flex items-center"
+                            ><span class="material-symbols-outlined text-base"
+                              >ac_unit</span
+                            >
+                            تكييف</span
+                          >
+                          <span class="flex items-center"
+                            ><span class="material-symbols-outlined text-base"
+                              >luggage</span
+                            >
+                            2</span
+                          >
+                        </div>
+                      </div>
+                      <div
+                        class="flex justify-between items-center mt-4 pt-4 border-t border-gray-100 dark:border-gray-700"
+                      >
+                        <span class="text-2xl font-black text-primary"
+                          >$45 / اليوم</span
+                        >
+                        <button
+                          class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors"
+                          data-action="book-car"
+                        >
+                          <span class="truncate">احجز الآن</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="flex flex-col md:flex-row bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 car-card"
+                  >
+                    <div
+                      class="w-full md:w-1/3 h-48 md:h-auto bg-cover bg-center"
+                      style="
+                        background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFzeQGYMo0SrRkbBRyGoLGiBxuW3mQwgKoyfQNSnB85heGcLiI4vs-_7vQEC-YS7nYaphTg46Uq8NmU4hYY5zPwDqUZ7y_mJNvzyg_N7V69oHNJ2BvNV7GL-KGSlPgWfutpzfc4LR073eR-FtVmPws7eifiY0_XNQxmtamIgp5Xo7AWQvbnmz4p2iWSzlCuBwaex5Io8FJMMu2lY--aYLtCHhyahZf22gipPO2vse0-TjTUdw_bTclJD7o_17LdeplzHYdkHGu7FY4');
+                      "
+                    ></div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                      <div>
+                        <h3
+                          class="text-xl font-bold text-gray-900 dark:text-white"
+                        >
+                          نيسان إكس-تريل (SUV)
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 mt-1">
+                          سيارة دفع رباعي مريحة، مناسبة للمغامرات العائلية
+                          والطرق الوعرة.
+                        </p>
+                        <div
+                          class="flex items-center gap-4 mt-3 text-sm text-gray-500 dark:text-gray-400"
+                        >
+                          <span class="flex items-center"
+                            ><span class="material-symbols-outlined text-base"
+                              >person</span
+                            >
+                            7</span
+                          >
+                          <span class="flex items-center"
+                            ><span class="material-symbols-outlined text-base"
+                              >ac_unit</span
+                            >
+                            تكييف</span
+                          >
+                          <span class="flex items-center"
+                            ><span class="material-symbols-outlined text-base"
+                              >luggage</span
+                            >
+                            4</span
+                          >
+                        </div>
+                      </div>
+                      <div
+                        class="flex justify-between items-center mt-4 pt-4 border-t border-gray-100 dark:border-gray-700"
+                      >
+                        <span class="text-2xl font-black text-primary"
+                          >$80 / اليوم</span
+                        >
+                        <button
+                          class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors"
+                          data-action="book-car"
+                        >
+                          <span class="truncate">احجز الآن</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-contact" class="page-content" style="display: none">
+            <div
+              class="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-8 md:p-12"
+            >
+              <h2
+                class="text-3xl md:text-4xl font-black text-center text-gray-900 dark:text-white mb-4"
+              >
+                تواصل معنا
+              </h2>
+              <p class="text-center text-gray-600 dark:text-gray-400 mb-10">
+                نحن هنا للمساعدة في تخطيط مغامرتك القادمة. املأ النموذج وسنتواصل
+                معك قريباً.
+              </p>
+
+              <form id="contact-form" class="space-y-6">
+                <label class="block">
+                  <span class="text-gray-700 dark:text-gray-300"
+                    >الاسم الكامل:</span
+                  >
+                  <input
+                    type="text"
+                    id="contact-name"
+                    class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-primary focus:ring focus:ring-primary/50"
+                    placeholder="اسمك"
+                  />
+                </label>
+                <label class="block">
+                  <span class="text-gray-700 dark:text-gray-300"
+                    >البريد الإلكتروني:</span
+                  >
+                  <input
+                    type="email"
+                    id="contact-email"
+                    class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-primary focus:ring focus:ring-primary/50"
+                    placeholder="your.email@example.com"
+                  />
+                </label>
+                <label class="block">
+                  <span class="text-gray-700 dark:text-gray-300"
+                    >رسالتك/استفسارك:</span
+                  >
+                  <textarea
+                    id="contact-message"
+                    class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-primary focus:ring focus:ring-primary/50"
+                    rows="4"
+                    placeholder="اكتب استفسارك هنا..."
+                  ></textarea>
+                </label>
+                <button
+                  id="submit-contact-form"
+                  type="submit"
+                  class="w-full flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors"
+                >
+                  <span class="truncate">إرسال الرسالة</span>
+                </button>
+                <p
+                  id="form-message"
+                  class="text-center text-sm font-medium pt-2"
+                  style="display: none"
+                ></p>
+              </form>
+            </div>
+          </div>
+        </main>
+
+        <footer
+          class="border-t border-solid border-gray-200 dark:border-white/10 px-4 sm:px-6 lg:px-10 py-8 bg-background-light dark:bg-[#0c1418]"
+        >
+          <div
+            class="flex flex-col md:flex-row justify-between items-center gap-6"
+          >
+            <div class="flex items-center gap-4">
+              <span class="text-sm font-medium text-gray-600 dark:text-gray-400"
+                >© 2025 أسترا للسياحة. جميع الحقوق محفوظة.</span
+              >
+            </div>
+            <nav class="flex items-center gap-6">
+              <a
+                class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
+                href="#"
+                data-page="tours"
+                >الجولات</a
+              >
+              <a
+                class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
+                href="#"
+                data-page="cars"
+                >تأجير السيارات</a
+              >
+              <a
+                class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
+                href="#"
+                data-page="contact"
+                >اتصل بنا</a
+              >
+            </nav>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const navLinks = document.querySelectorAll(
+          ".nav-link, .mobile-nav-link"
+        );
+        const actionButtons = document.querySelectorAll("[data-action]");
+        const pageContents = document.querySelectorAll(".page-content");
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const closeMenuButton = document.getElementById("close-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const darkModeToggle = document.getElementById("dark-mode-toggle");
+        const body = document.body;
+
+        // ######### وظيفة تبديل الصفحات #########
+        const showPage = (pageId) => {
+          // إخفاء جميع الصفحات
+          pageContents.forEach((page) => {
+            page.style.display = "none";
+            page.classList.remove("active");
+          });
+
+          // إظهار الصفحة المطلوبة وتحديث حالة الروابط
+          const targetPage = document.getElementById(`page-${pageId}`);
+          if (targetPage) {
+            targetPage.style.display = "block";
+            targetPage.classList.add("active");
+
+            // تحديث حالة الروابط في القائمة الرئيسية
+            document.querySelectorAll(".nav-link").forEach((link) => {
+              link.classList.remove("text-primary", "font-bold");
+              link.classList.add(
+                "text-[#111618]",
+                "dark:text-white/90",
+                "font-medium"
+              );
+              if (link.getAttribute("data-page") === pageId) {
+                link.classList.add("text-primary", "font-bold");
+                link.classList.remove(
+                  "text-[#111618]",
+                  "dark:text-white/90",
+                  "font-medium"
+                );
+              }
+            });
+          }
+          // إغلاق قائمة الجوال إذا كانت مفتوحة
+          mobileMenu.classList.remove("open");
+          body.style.overflow = "";
+        };
+
+        // ######### معالجات أحداث النقر على الروابط والأزرار #########
+        navLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const page = link.getAttribute("data-page");
+            showPage(page);
+          });
+        });
+
+        actionButtons.forEach((button) => {
+          button.addEventListener("click", (e) => {
+            e.preventDefault();
+            const action = button.getAttribute("data-action");
+            if (action.startsWith("view-")) {
+              const page = action.split("view-")[1];
+              if (page === "tour-detail") {
+                // هنا يمكن إضافة منطق أكثر تعقيداً لعرض تفاصيل جولة محددة (Popup/Modal)
+                alert("سيتم عرض تفاصيل الجولة في نافذة منبثقة أو صفحة منفصلة.");
+              } else {
+                showPage(page);
+              }
+            } else if (action === "book-car") {
+              alert(
+                "جاري التوجيه إلى صفحة الحجز لـ: " +
+                  button.closest(".car-card").querySelector("h3").textContent
+              );
+            }
+          });
+        });
+
+        // ######### تفاعلات قائمة الجوال (Hamburger Menu) #########
+        mobileMenuButton.addEventListener("click", () => {
+          mobileMenu.classList.add("open");
+          body.style.overflow = "hidden"; // منع التمرير في الخلفية
+        });
+
+        closeMenuButton.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          body.style.overflow = "";
+        });
+
+        // إغلاق القائمة عند النقر على رابط داخلها
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.remove("open");
+            body.style.overflow = "";
+          });
+        });
+
+        // ######### تفاعل وضع الإضاءة/الظلام (Dark Mode) #########
+        const setDarkMode = (isDark) => {
+          if (isDark) {
+            document.documentElement.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+            document.querySelector(".light-icon").style.display = "none";
+            document.querySelector(".dark-icon").style.display = "inline";
+          } else {
+            document.documentElement.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+            document.querySelector(".light-icon").style.display = "inline";
+            document.querySelector(".dark-icon").style.display = "none";
+          }
+        };
+
+        // تحقق من تفضيلات المستخدم المحفوظة أو تفضيلات النظام
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+
+        if (savedTheme) {
+          setDarkMode(savedTheme === "dark");
+        } else if (prefersDark) {
+          setDarkMode(true);
+        } else {
+          setDarkMode(false);
+        }
+
+        // تبديل الوضع عند النقر على الزر
+        darkModeToggle.addEventListener("click", () => {
+          const isDark = document.documentElement.classList.contains("dark");
+          setDarkMode(!isDark);
+        });
+
+        // ######### تفاعل نموذج الاتصال (Contact Form) #########
+        const contactForm = document.getElementById("contact-form");
+        const formMessage = document.getElementById("form-message");
+
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById("contact-name").value.trim();
+          const email = document.getElementById("contact-email").value.trim();
+          const message = document
+            .getElementById("contact-message")
+            .value.trim();
+
+          if (!name || !email || !message) {
+            formMessage.textContent = "الرجاء ملء جميع الحقول.";
+            formMessage.style.color = "#dc2626"; // Red
+            formMessage.style.display = "block";
+            return;
+          }
+
+          // محاكاة إرسال النموذج (لعدم وجود خادم فعلي)
+          formMessage.textContent =
+            "تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.";
+          formMessage.style.color = "#10b981"; // Green
+          formMessage.style.display = "block";
+
+          // مسح النموذج بعد الإرسال
+          contactForm.reset();
+
+          // إخفاء الرسالة بعد 5 ثوان
+          setTimeout(() => {
+            formMessage.style.display = "none";
+          }, 5000);
+        });
+
+        // ######### تفاعل نطاق السعر في صفحة السيارات #########
+        const priceRange = document.getElementById("price-range");
+        const priceValue = document.getElementById("price-value");
+
+        if (priceRange) {
+          priceRange.addEventListener("input", (e) => {
+            priceValue.textContent = `$${e.target.value}+`;
+          });
+        }
+
+        // تفعيل الصفحة الرئيسية عند التحميل
+        showPage("home");
+      });
+    </script>
+  </body>
+</html>
